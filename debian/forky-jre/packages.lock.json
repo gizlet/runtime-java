@@ -10,6 +10,22 @@
    "version": "20261123"
   },
   {
+   "name": "fonts-dejavu-core",
+   "path": "pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-9_all.deb",
+   "sha256": "b86ec13576ccf766f7066e783cf06ebd7af955d22276ccceac41b7ffefdcf8eb",
+   "size": 840032,
+   "standalone": true,
+   "version": "2.37-9"
+  },
+  {
+   "name": "fonts-dejavu-mono",
+   "path": "pool/main/f/fonts-dejavu/fonts-dejavu-mono_2.37-9_all.deb",
+   "sha256": "156a3e2e83f094f8aa1248433e92833ddcfdf12f0392497fbe127170a2dd19cf",
+   "size": 487948,
+   "standalone": true,
+   "version": "2.37-9"
+  },
+  {
    "name": "libfontconfig1",
    "path": "pool/main/f/fontconfig/libfontconfig1_2.17.1-5_arm64.deb",
    "sha256": "a060fc66af0e596961062323435219b54b7a6c0eb629d0baf0b29512431c920f",

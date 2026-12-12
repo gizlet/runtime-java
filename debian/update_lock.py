@@ -132,13 +132,16 @@ def resolve_spec(spec_path: Path, packages, providers):
     return lock
 
 
-def resolve_sources(snapshot: str, suite: str, packages, jre_lock: dict, out_path: Path):
+def resolve_sources(snapshot: str, suite: str, packages, build_lock: dict, jre_lock: dict, out_path: Path):
     base = SNAPSHOT_URL.format(snapshot=snapshot)
     src_url = f"{base}dists/{suite}/main/source/Sources.xz"
 
     source_versions = set()
     bin_to_source = {}
-    for pkg in jre_lock["packages"]:
+    extra_static_pkgs = [p for p in build_lock["packages"] if p["name"] == "musl-dev"]
+    if not extra_static_pkgs:
+        raise SystemExit("Missing musl-dev in forky-build lock")
+    for pkg in jre_lock["packages"] + extra_static_pkgs:
         name = pkg["name"]
         ver = pkg["version"]
         fields = packages[name]
@@ -200,10 +203,10 @@ def main() -> None:
     arch = forky_spec["architecture"]
     packages, providers = load_binary_index(snapshot, suite, arch)
 
-    resolve_spec(DEBIAN_DIR / "forky-build/packages.json", packages, providers)
+    build_lock = resolve_spec(DEBIAN_DIR / "forky-build/packages.json", packages, providers)
     jre_lock = resolve_spec(DEBIAN_DIR / "forky-jre/packages.json", packages, providers)
     resolve_spec(DEBIAN_DIR / "runtime1/packages.json", packages, providers)
-    resolve_sources(snapshot, suite, packages, jre_lock, DEBIAN_DIR / "forky-jre/sources.lock.json")
+    resolve_sources(snapshot, suite, packages, build_lock, jre_lock, DEBIAN_DIR / "forky-jre/sources.lock.json")
 
 
 if __name__ == "__main__":

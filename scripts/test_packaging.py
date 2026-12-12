@@ -82,6 +82,8 @@ class PackagingTests(unittest.TestCase):
             self.assertIn("GPL-2.0-only WITH Classpath-exception-2.0", text)
             self.assertIn("Classpath Exception", text)
             self.assertIn("openjdk-21-jre-headless", text)
+            self.assertIn("fonts-dejavu-core", text)
+            self.assertIn("musl-dev", text)
             self.assertIn("20261208T000000Z", text)
             self.assertIn("io.gizlet.runtime-java-21.0.13.1-dev.1-source.tar", text)
 

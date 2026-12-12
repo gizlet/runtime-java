@@ -13,7 +13,11 @@ Built with Bazel + `@gizlet_os` as a Schema 3 `kind = "runtime"` package sharing
 - `zulu17.48.15-ca-jre17.0.10-linux.squashfs`
 - `zulu17.54.21-ca-jre17.0.13-linux.squashfs`
 
-Only the non-Runtime-1 shared libraries needed by OpenJDK (`libfreetype`, `libfontconfig`, `libharfbuzz`, `libgraphite2`, `liblcms2`, `libjpeg`, `libpng16`, `libgif`, `libpcsclite`, `libXext`, `libXi`, `libXrender`, `libXtst`) are bundled under `lib/` with `$ORIGIN` `RUNPATH`, along with a deterministic Mozilla root CA truststore at `lib/security/cacerts`.
+Only the non-Runtime-1 shared libraries needed by OpenJDK (`libfreetype`, `libfontconfig`, `libharfbuzz`, `libgraphite2`, `liblcms2`, `libjpeg`, `libpng16`, `libgif`, `libpcsclite`, `libXext`, `libXi`, `libXrender`, `libXtst`) are bundled under `lib/` with `$ORIGIN` `RUNPATH`, along with:
+
+- A deterministic Mozilla root CA truststore at `lib/security/cacerts`.
+- Bundled DejaVu fallback fonts (`share/fonts/truetype/dejavu/`) and Fontconfig config (`conf/fonts/fonts.conf`), auto-configured via `lib/libgizlet_java_env.so` when `FONTCONFIG_FILE` is unset.
+- A statically linked musl `lib/jspawnhelper` wrapper that launches `lib/jspawnhelper.real` through Runtime 1's `ld-linux-aarch64.so.1`, so `ProcessBuilder` subprocesses work cleanly even on hosts with older glibc.
 
 ## Commands
 

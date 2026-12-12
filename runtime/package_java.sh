@@ -2,8 +2,9 @@
 # Assembles a lean, reproducible OpenJDK 21 ARM64 JRE runtime.sqfs from locked
 # Debian forky packages, bundling only non-Runtime-1 support libraries with
 # $ORIGIN RUNPATH, dereferencing /etc/java-21-openjdk symlinks, generating a
-# deterministic Mozilla CA cacerts truststore, and enforcing zero duplicate
-# Runtime 1 libraries (libc6, Mesa, ALSA, SDL2, X11 core, zlib, etc.).
+# deterministic Mozilla CA cacerts truststore, shipping DejaVu fallback fonts
+# and Fontconfig config, adding Runtime 1 integration for FONTCONFIG_FILE and
+# static lib/jspawnhelper, and enforcing zero duplicate Runtime 1 libraries.
 set -eu
 
 out=$1
@@ -101,6 +102,49 @@ python3 -I /in/build_cacerts.py \
     --epoch "$SOURCE_DATE_EPOCH"
 chmod 0644 "$root/lib/security/cacerts"
 
+# Install Fontconfig configuration and bundled DejaVu fallback fonts so
+# AWT/Swing text rendering works on minimal Runtime 1 environments without
+# /etc/fonts/fonts.conf.
+mkdir -p "$root/conf/fonts" "$root/share/fonts/truetype/dejavu"
+install -m 0644 /in/fonts.conf "$root/conf/fonts/fonts.conf"
+for ttf in "$unpack"/usr/share/fonts/truetype/dejavu/*.ttf; do
+    [ -f "$ttf" ] || continue
+    install -m 0644 "$ttf" "$root/share/fonts/truetype/dejavu/$(basename "$ttf")"
+done
+[ -f "$root/share/fonts/truetype/dejavu/DejaVuSans.ttf" ] || { echo "Missing DejaVuSans.ttf" >&2; exit 1; }
+[ -f "$root/share/fonts/truetype/dejavu/DejaVuSansMono.ttf" ] || { echo "Missing DejaVuSansMono.ttf" >&2; exit 1; }
+
+# Compile Runtime 1 environment constructor library (sets FONTCONFIG_FILE and
+# GIZLET_RUNTIME_1_LIB before main()) and attach it to JRE bin/* launchers.
+gcc -shared -fPIC -O2 -Wall -Wextra -Werror \
+    -ffile-prefix-map=/in/= \
+    -Wl,-soname,libgizlet_java_env.so \
+    -Wl,-rpath,'$ORIGIN' \
+    -s -o "$root/lib/libgizlet_java_env.so" /in/java_env.c
+chmod 0644 "$root/lib/libgizlet_java_env.so"
+
+for tool in "$root"/bin/*; do
+    [ -f "$tool" ] || continue
+    if readelf -h "$tool" >/dev/null 2>&1; then
+        patchelf --add-needed libgizlet_java_env.so "$tool"
+    fi
+done
+
+# Replace lib/jspawnhelper with a statically linked musl wrapper that execs
+# lib/jspawnhelper.real through Runtime 1's ld-linux-aarch64.so.1, so Java
+# ProcessBuilder subprocesses never bypass Runtime 1 on older host glibc.
+[ -x "$root/lib/jspawnhelper" ] || { echo "Missing lib/jspawnhelper in JRE" >&2; exit 1; }
+mv "$root/lib/jspawnhelper" "$root/lib/jspawnhelper.real"
+musl-gcc -static -Os -Wall -Wextra -Werror \
+    -ffile-prefix-map=/in/= \
+    -s -o "$root/lib/jspawnhelper" /in/jspawnhelper.c
+chmod 0755 "$root/lib/jspawnhelper"
+readelf -h "$root/lib/jspawnhelper" | grep -q 'Machine:.*AArch64' || { echo "jspawnhelper is not AArch64" >&2; exit 1; }
+if readelf -l "$root/lib/jspawnhelper" | grep -q 'INTERP'; then
+    echo "ERROR: lib/jspawnhelper must be statically linked (unexpected PT_INTERP)" >&2
+    exit 1
+fi
+
 # Bundle ONLY the locked non-Runtime-1 shared libraries into lib/ and give
 # every bundled ELF library DT_RUNPATH=$ORIGIN so sibling dependencies
 # (e.g. libharfbuzz -> libfreetype + libgraphite2, libfreetype -> libpng16,
@@ -141,7 +185,8 @@ find "$root/bin" "$root/lib" -type f | sort | while read -r f; do
     fi
 done
 
-# Install Debian package copyright files and Gizlet packaging notice.
+# Install Debian package copyright files, musl notice (statically linked into
+# lib/jspawnhelper), and Gizlet packaging notice.
 mkdir -p "$root/usr/share/doc"
 for doc_dir in "$unpack"/usr/share/doc/*; do
     [ -e "$doc_dir" ] || continue
@@ -151,6 +196,10 @@ for doc_dir in "$unpack"/usr/share/doc/*; do
         install -m 0644 "$doc_dir/copyright" "$root/usr/share/doc/$pkg/copyright"
     fi
 done
+if [ -f /usr/share/doc/musl-dev/copyright ]; then
+    mkdir -p "$root/usr/share/doc/musl"
+    install -m 0644 /usr/share/doc/musl-dev/copyright "$root/usr/share/doc/musl/copyright"
+fi
 for notice in /in/notices/*; do
     [ -f "$notice" ] || continue
     pkg=$(basename "$notice")

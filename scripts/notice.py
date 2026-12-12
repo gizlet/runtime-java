@@ -8,6 +8,8 @@ import tomllib
 
 PACKAGE_LICENSES = {
     "ca-certificates": "MPL-2.0 / GPL-2.0-or-later",
+    "fonts-dejavu-core": "Bitstream Vera / Arev (Permissive)",
+    "fonts-dejavu-mono": "Bitstream Vera / Arev (Permissive)",
     "libfontconfig1": "MIT (Fontconfig)",
     "libfreetype6": "FTL / GPL-2.0-or-later",
     "libgif7": "MIT (giflib)",
@@ -21,6 +23,7 @@ PACKAGE_LICENSES = {
     "libxi6": "MIT (X11)",
     "libxrender1": "MIT (X11)",
     "libxtst6": "MIT (X11)",
+    "musl-dev": "MIT (statically linked into lib/jspawnhelper)",
     "openjdk-21-jre": "GPL-2.0-only WITH Classpath-exception-2.0",
     "openjdk-21-jre-headless": "GPL-2.0-only WITH Classpath-exception-2.0",
 }
@@ -89,10 +92,12 @@ def main() -> None:
         "## Runtime 1 alignment & excluded libraries",
         "",
         "`runtime.sqfs` bundles only the OpenJDK 21 JRE, Mozilla CA truststore",
-        "(`/lib/security/cacerts`), and the non-Runtime-1 shared libraries required by",
-        "OpenJDK (`libfreetype`, `libfontconfig`, `libharfbuzz`, `libgraphite2`,",
-        "`liblcms2`, `libjpeg`, `libpng16`, `libgif`, `libpcsclite`, `libXext`, `libXi`,",
-        "`libXrender`, `libXtst`). It strictly excludes `libc6`, `ld-linux-aarch64.so.1`,",
+        "(`/lib/security/cacerts`), DejaVu fallback fonts + Fontconfig configuration",
+        "(`/conf/fonts/fonts.conf`), a static musl `lib/jspawnhelper` Runtime 1 launcher,",
+        "and the non-Runtime-1 shared libraries required by OpenJDK (`libfreetype`,",
+        "`libfontconfig`, `libharfbuzz`, `libgraphite2`, `liblcms2`, `libjpeg`,",
+        "`libpng16`, `libgif`, `libpcsclite`, `libXext`, `libXi`, `libXrender`,",
+        "`libXtst`). It strictly excludes `libc6`, `ld-linux-aarch64.so.1`,",
         "`libstdc++6`, `libgcc_s`, `zlib1g`, Mesa (`libEGL*`, `libGLES*`, `libgbm*`,",
         "`libdrm*`, `dri/*`), ALSA (`libasound*`), `libSDL2*`, core X11 (`libX11*`,",
         "`libxcb*`), `libglib2.0`, `libexpat1`, `libbz2`, `libbrotli`, and `libssl3`,",
@@ -104,7 +109,9 @@ def main() -> None:
         "| --- | --- | --- | --- |",
     ]
 
-    for p in jre_lock["packages"]:
+    build_lock = json.loads((project / "debian/forky-build/packages.lock.json").read_text(encoding="utf-8"))
+    musl_pkgs = [p for p in build_lock["packages"] if p["name"] == "musl-dev"]
+    for p in sorted(jre_lock["packages"] + musl_pkgs, key=lambda item: item["name"]):
         name = p["name"]
         lic = PACKAGE_LICENSES.get(name, "See /usr/share/doc/*/copyright")
         src = bin_to_source.get(name, f"{name}={p['version']}")

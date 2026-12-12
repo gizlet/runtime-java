@@ -1,5 +1,8 @@
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics2D;
+import java.awt.GraphicsEnvironment;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -8,13 +11,18 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.KeyStore;
 import java.security.MessageDigest;
+import java.util.Arrays;
 import java.util.HexFormat;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 import javax.imageio.ImageIO;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.TrustManagerFactory;
 import javax.net.ssl.X509TrustManager;
+import javax.smartcardio.TerminalFactory;
 import javax.sound.sampled.AudioSystem;
 
 public final class SmokeTest {
@@ -29,6 +37,19 @@ public final class SmokeTest {
         if (!osArch.equals("aarch64")) {
             throw new IllegalStateException("Unexpected os.arch: " + osArch);
         }
+
+        // Verify libgizlet_java_env.so automatically wired FONTCONFIG_FILE and GIZLET_RUNTIME_1_LIB.
+        String fcFile = System.getenv("FONTCONFIG_FILE");
+        if (fcFile == null || !fcFile.endsWith("/conf/fonts/fonts.conf") || !Files.isRegularFile(Path.of(fcFile))) {
+            throw new IllegalStateException("FONTCONFIG_FILE not auto-configured: " + fcFile);
+        }
+        System.out.println("SMOKE_FONTCONFIG_OK=" + fcFile);
+
+        String rt1Lib = System.getenv("GIZLET_RUNTIME_1_LIB");
+        if (rt1Lib == null || !Files.isExecutable(Path.of(rt1Lib, "ld-linux-aarch64.so.1"))) {
+            throw new IllegalStateException("GIZLET_RUNTIME_1_LIB not auto-configured: " + rt1Lib);
+        }
+        System.out.println("SMOKE_RT1_LIB_OK=" + rt1Lib);
 
         // Verify non-root execution (UID 20001) and NoNewPrivs=1 via /proc/self/status.
         String uidLine = "";
@@ -99,18 +120,49 @@ public final class SmokeTest {
         }
         System.out.println("SMOKE_CACERTS_OK=" + caCount);
 
-        // Exercise headless AWT + ImageIO JPEG/PNG (libawt, libawt_headless, libjavajpeg, libjpeg.so.62).
-        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_RGB);
+        // Exercise Fontconfig + libfontmanager + libfreetype + libharfbuzz + bundled DejaVu fonts
+        // via real AWT drawString() rendering under non-root UID 20001.
+        Set<String> families = Arrays.stream(
+            GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()
+        ).collect(Collectors.toSet());
+        if (!families.contains("DejaVu Sans") || !families.contains("DejaVu Sans Mono")) {
+            throw new IllegalStateException("Bundled DejaVu fonts missing from fontconfig: " + families);
+        }
+
+        BufferedImage img = new BufferedImage(256, 72, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = img.createGraphics();
-        g.setColor(new Color(0xE7, 0x6F, 0x00));
-        g.fillRect(0, 0, 16, 16);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g.setColor(Color.BLACK);
+        g.fillRect(0, 0, img.getWidth(), img.getHeight());
+        g.setColor(Color.WHITE);
+        g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 16));
+        g.drawString("Gizlet Java 21", 8, 22);
+        g.setFont(new Font(Font.SERIF, Font.PLAIN, 14));
+        g.drawString("Serif OK", 8, 44);
+        g.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 14));
+        g.drawString("Mono 0123", 8, 64);
         g.dispose();
+
+        int litPixels = 0;
+        for (int y = 0; y < img.getHeight(); y++) {
+            for (int x = 0; x < img.getWidth(); x++) {
+                if ((img.getRGB(x, y) & 0x00FFFFFF) != 0) {
+                    litPixels++;
+                }
+            }
+        }
+        if (litPixels < 100) {
+            throw new IllegalStateException("drawString rendered too few pixels: " + litPixels);
+        }
+        System.out.println("SMOKE_DRAWSTRING_OK=" + litPixels + ":" + families.size());
+
+        // Exercise ImageIO JPEG encode/decode (libjavajpeg + bundled libjpeg.so.62).
         ByteArrayOutputStream jpgBuf = new ByteArrayOutputStream();
-        if (!ImageIO.write(img, "jpg", jpgBuf) || jpgBuf.size() < 100) {
+        if (!ImageIO.write(img, "jpg", jpgBuf) || jpgBuf.size() < 200) {
             throw new IllegalStateException("JPEG encoding failed");
         }
         BufferedImage decoded = ImageIO.read(new ByteArrayInputStream(jpgBuf.toByteArray()));
-        if (decoded == null || decoded.getWidth() != 16 || decoded.getHeight() != 16) {
+        if (decoded == null || decoded.getWidth() != 256 || decoded.getHeight() != 72) {
             throw new IllegalStateException("JPEG decoding failed");
         }
         System.out.println("SMOKE_IMAGEIO_OK=" + jpgBuf.size());
@@ -118,5 +170,28 @@ public final class SmokeTest {
         // Exercise Java Sound native bindings (libjsound.so -> Runtime 1 libasound.so.2).
         int mixers = AudioSystem.getMixerInfo().length;
         System.out.println("SMOKE_SOUND_OK=" + mixers);
+
+        // Exercise javax.smartcardio (libj2pcsc.so -> bundled libpcsclite.so.1) without UnsatisfiedLinkError.
+        String pcscType = TerminalFactory.getDefaultType();
+        System.out.println("SMOKE_PCSC_OK=" + pcscType);
+
+        // Exercise ProcessBuilder subprocess creation through static Runtime 1-aware lib/jspawnhelper
+        // under non-root UID 20001 + NoNewPrivileges, verifying clean child env (no LD_LIBRARY_PATH leak).
+        Process proc = new ProcessBuilder(
+            "/bin/sh",
+            "-c",
+            "printf 'PROC_OK:%s:%s' \"$(id -u)\" \"${LD_LIBRARY_PATH:-unset}\""
+        ).redirectErrorStream(true).start();
+        if (!proc.waitFor(15, TimeUnit.SECONDS)) {
+            proc.destroyForcibly();
+            throw new IllegalStateException("ProcessBuilder child timed out");
+        }
+        String procOut = new String(proc.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        if (proc.exitValue() != 0 || !"PROC_OK:20001:unset".equals(procOut)) {
+            throw new IllegalStateException(
+                "ProcessBuilder failed: exit=" + proc.exitValue() + " out=" + procOut
+            );
+        }
+        System.out.println("SMOKE_PROCESS_OK=" + procOut);
     }
 }
