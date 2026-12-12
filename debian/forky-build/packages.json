@@ -1,0 +1,32 @@
+{
+ "snapshot": "20261208T000000Z",
+ "suite": "forky",
+ "architecture": "arm64",
+ "packages": [
+  "bash",
+  "binutils",
+  "coreutils",
+  "dpkg",
+  "file",
+  "findutils",
+  "gawk",
+  "gcc",
+  "grep",
+  "libc6-dev",
+  "mount",
+  "musl-tools",
+  "patchelf",
+  "python3",
+  "sed",
+  "squashfs-tools",
+  "tar",
+  "util-linux",
+  "xz-utils",
+  "zstd"
+ ],
+ "prefer": {
+  "awk": "gawk",
+  "pkg-config": "pkgconf"
+ },
+ "exclude": []
+}

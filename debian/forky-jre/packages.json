@@ -1,0 +1,29 @@
+{
+ "snapshot": "20261208T000000Z",
+ "suite": "forky",
+ "architecture": "arm64",
+ "required": false,
+ "packages": [],
+ "standalone": [
+  "ca-certificates",
+  "fonts-dejavu-core",
+  "fonts-dejavu-mono",
+  "libfontconfig1",
+  "libfreetype6",
+  "libgif7",
+  "libgraphite2-3",
+  "libharfbuzz0b",
+  "libjpeg62-turbo",
+  "liblcms2-2",
+  "libpcsclite1",
+  "libpng16-16t64",
+  "libxext6",
+  "libxi6",
+  "libxrender1",
+  "libxtst6",
+  "openjdk-21-jre",
+  "openjdk-21-jre-headless"
+ ],
+ "prefer": {},
+ "exclude": []
+}

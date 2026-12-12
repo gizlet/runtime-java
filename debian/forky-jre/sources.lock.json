@@ -1,0 +1,471 @@
+{
+ "binary_to_source": {
+  "ca-certificates": "ca-certificates=20261123",
+  "fonts-dejavu-core": "fonts-dejavu=2.37-9",
+  "fonts-dejavu-mono": "fonts-dejavu=2.37-9",
+  "libfontconfig1": "fontconfig=2.17.1-5",
+  "libfreetype6": "freetype=2.15.0+dfsg-1",
+  "libgif7": "giflib=6.1.3-1",
+  "libgraphite2-3": "graphite2=1.3.15-3",
+  "libharfbuzz0b": "harfbuzz=14.4.0+ds-1",
+  "libjpeg62-turbo": "libjpeg-turbo=1:3.1.3-4",
+  "liblcms2-2": "lcms2=2.19.1-1",
+  "libpcsclite1": "pcsc-lite=2.5.4-1",
+  "libpng16-16t64": "libpng1.6=1.6.59-1",
+  "libxext6": "libxext=2:1.3.4-1",
+  "libxi6": "libxi=2:1.8.4-1",
+  "libxrender1": "libxrender=1:0.9.13-1",
+  "libxtst6": "libxtst=2:1.2.6-1",
+  "musl-dev": "musl=1.2.6-2",
+  "openjdk-21-jre": "openjdk-21=21.0.13.1+2-1",
+  "openjdk-21-jre-headless": "openjdk-21=21.0.13.1+2-1"
+ },
+ "snapshot": "20261208T000000Z",
+ "sources": [
+  {
+   "files": [
+    {
+     "filename": "ca-certificates_20261123.dsc",
+     "path": "pool/main/c/ca-certificates/ca-certificates_20261123.dsc",
+     "sha256": "7f734df07a2a5ff08c8382b275299a2b4b8e1f9a89a23a414b04517cabccbc8a",
+     "size": 1766
+    },
+    {
+     "filename": "ca-certificates_20261123.tar.xz",
+     "path": "pool/main/c/ca-certificates/ca-certificates_20261123.tar.xz",
+     "sha256": "ca7c16b757f342d34248874edf40e15a85d6dcf221b7e2ef2fe026e4fa4c6a51",
+     "size": 269920
+    }
+   ],
+   "name": "ca-certificates",
+   "version": "20261123"
+  },
+  {
+   "files": [
+    {
+     "filename": "fontconfig_2.17.1-5.debian.tar.xz",
+     "path": "pool/main/f/fontconfig/fontconfig_2.17.1-5.debian.tar.xz",
+     "sha256": "7af5d559173a130b1e296c4f27fc7131e125854aa3fc4da655a2415189c51550",
+     "size": 59296
+    },
+    {
+     "filename": "fontconfig_2.17.1-5.dsc",
+     "path": "pool/main/f/fontconfig/fontconfig_2.17.1-5.dsc",
+     "sha256": "a450cf5d81cacdcc9172386c0906489c22017ecfc53c918548ae7e5ebce7d799",
+     "size": 2680
+    },
+    {
+     "filename": "fontconfig_2.17.1.orig.tar.gz",
+     "path": "pool/main/f/fontconfig/fontconfig_2.17.1.orig.tar.gz",
+     "sha256": "f07504cef87f171ee1748352e2df9b9f125352f620fa0d03a9284306ea2c40a4",
+     "size": 622045
+    }
+   ],
+   "name": "fontconfig",
+   "version": "2.17.1-5"
+  },
+  {
+   "files": [
+    {
+     "filename": "fonts-dejavu_2.37-9.debian.tar.xz",
+     "path": "pool/main/f/fonts-dejavu/fonts-dejavu_2.37-9.debian.tar.xz",
+     "sha256": "fb7874eec7de4c26491f91c8408c549108156d0bc8ed6b56e9428ced965d8a13",
+     "size": 13340
+    },
+    {
+     "filename": "fonts-dejavu_2.37-9.dsc",
+     "path": "pool/main/f/fonts-dejavu/fonts-dejavu_2.37-9.dsc",
+     "sha256": "889ab22c66e9b75da6508e6fb68d58dc57d37fcbdd75000e23968eaee502c481",
+     "size": 2531
+    },
+    {
+     "filename": "fonts-dejavu_2.37.orig.tar.bz2",
+     "path": "pool/main/f/fonts-dejavu/fonts-dejavu_2.37.orig.tar.bz2",
+     "sha256": "4b21c5203f792343d5e90ab1cb0cf07e99887218abe3d83cd9a98cea9085e799",
+     "size": 12050109
+    }
+   ],
+   "name": "fonts-dejavu",
+   "version": "2.37-9"
+  },
+  {
+   "files": [
+    {
+     "filename": "freetype_2.15.0+dfsg-1.debian.tar.xz",
+     "path": "pool/main/f/freetype/freetype_2.15.0+dfsg-1.debian.tar.xz",
+     "sha256": "3edf1fcd3df2cf2a3aead5a294052e98d82915d915da6c79afec37ae7280e9cb",
+     "size": 44312
+    },
+    {
+     "filename": "freetype_2.15.0+dfsg-1.dsc",
+     "path": "pool/main/f/freetype/freetype_2.15.0+dfsg-1.dsc",
+     "sha256": "bfe10ef1d1c1712755c40259f0b4f63b5a6650974a0b507993f843de21e16b95",
+     "size": 4011
+    },
+    {
+     "filename": "freetype_2.15.0+dfsg.orig-ft2demos.tar.xz",
+     "path": "pool/main/f/freetype/freetype_2.15.0+dfsg.orig-ft2demos.tar.xz",
+     "sha256": "9b77c9ccf3965d2c5e65383c7c7fdb411d6239c402426f32f7411fade396c268",
+     "size": 347800
+    },
+    {
+     "filename": "freetype_2.15.0+dfsg.orig-ft2demos.tar.xz.asc",
+     "path": "pool/main/f/freetype/freetype_2.15.0+dfsg.orig-ft2demos.tar.xz.asc",
+     "sha256": "ed72b71c9accd362b074c91223f79a614b9d91d055ff8b570dc355ac8bd5921c",
+     "size": 833
+    },
+    {
+     "filename": "freetype_2.15.0+dfsg.orig-ft2docs.tar.xz",
+     "path": "pool/main/f/freetype/freetype_2.15.0+dfsg.orig-ft2docs.tar.xz",
+     "sha256": "151b3f0a221b39775a0b2aa8e5893a60c4ef5ed7081371c5cce27250808bdff5",
+     "size": 2173764
+    },
+    {
+     "filename": "freetype_2.15.0+dfsg.orig-ft2docs.tar.xz.asc",
+     "path": "pool/main/f/freetype/freetype_2.15.0+dfsg.orig-ft2docs.tar.xz.asc",
+     "sha256": "6ce8650ca7fdfc7025b0a26a37351e9267cf723ed869964d60e89aa7d7427155",
+     "size": 833
+    },
+    {
+     "filename": "freetype_2.15.0+dfsg.orig.tar.xz",
+     "path": "pool/main/f/freetype/freetype_2.15.0+dfsg.orig.tar.xz",
+     "sha256": "b4c815e73fc805b805a8def81252486c9d785aa2248bba26f967000e64d14573",
+     "size": 2279104
+    }
+   ],
+   "name": "freetype",
+   "version": "2.15.0+dfsg-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "giflib_6.1.3-1.debian.tar.xz",
+     "path": "pool/main/g/giflib/giflib_6.1.3-1.debian.tar.xz",
+     "sha256": "98057467e9a28b0805f60f84fdbbdccaf66b78357c5548bd893db8f6d8e7f7d2",
+     "size": 12176
+    },
+    {
+     "filename": "giflib_6.1.3-1.dsc",
+     "path": "pool/main/g/giflib/giflib_6.1.3-1.dsc",
+     "sha256": "5035b192f03b64acb222ca9264c8897861a68fd8f1b4d3e24f278bd00720e9c6",
+     "size": 1965
+    },
+    {
+     "filename": "giflib_6.1.3.orig.tar.gz",
+     "path": "pool/main/g/giflib/giflib_6.1.3.orig.tar.gz",
+     "sha256": "b65b66b99f0424b93525f987386f22fc5efb9da2bfc92ad4a532249aaffbab0e",
+     "size": 470579
+    }
+   ],
+   "name": "giflib",
+   "version": "6.1.3-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "graphite2_1.3.15-3.debian.tar.xz",
+     "path": "pool/main/g/graphite2/graphite2_1.3.15-3.debian.tar.xz",
+     "sha256": "48c0ee16bcc61a5a3c1d21ef779b9131206dde7decfa46055b9efb54695e2172",
+     "size": 15468
+    },
+    {
+     "filename": "graphite2_1.3.15-3.dsc",
+     "path": "pool/main/g/graphite2/graphite2_1.3.15-3.dsc",
+     "sha256": "50ace373ba13b244c273572ec05ddf773e03af44838503ab12f760adb7edc7a5",
+     "size": 2502
+    },
+    {
+     "filename": "graphite2_1.3.15.orig.tar.gz",
+     "path": "pool/main/g/graphite2/graphite2_1.3.15.orig.tar.gz",
+     "sha256": "ad47ac120d0fbd80dbc93669afd1074fbbf68af8d1bedf936cf1a433c170f565",
+     "size": 13698237
+    }
+   ],
+   "name": "graphite2",
+   "version": "1.3.15-3"
+  },
+  {
+   "files": [
+    {
+     "filename": "harfbuzz_14.4.0+ds-1.debian.tar.xz",
+     "path": "pool/main/h/harfbuzz/harfbuzz_14.4.0+ds-1.debian.tar.xz",
+     "sha256": "21328be3109a4744c3b777047b4aa0af688ee77852401e63fdfbab6395cbefc7",
+     "size": 22628
+    },
+    {
+     "filename": "harfbuzz_14.4.0+ds-1.dsc",
+     "path": "pool/main/h/harfbuzz/harfbuzz_14.4.0+ds-1.dsc",
+     "sha256": "8c274afb7501d45ea84f6ae57a818fe92a51ac5b53119b6956f7c9d4d1c7e417",
+     "size": 3093
+    },
+    {
+     "filename": "harfbuzz_14.4.0+ds.orig.tar.xz",
+     "path": "pool/main/h/harfbuzz/harfbuzz_14.4.0+ds.orig.tar.xz",
+     "sha256": "3542659ee10c06c59e5de9209ba72d5453300a1c66b5afede2f21bc60ffc0735",
+     "size": 19732908
+    }
+   ],
+   "name": "harfbuzz",
+   "version": "14.4.0+ds-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "lcms2_2.19.1-1.debian.tar.xz",
+     "path": "pool/main/l/lcms2/lcms2_2.19.1-1.debian.tar.xz",
+     "sha256": "7962456f14e98850331f227773dc5e63ad27b9595dbefbcbb6e6835da2b76aac",
+     "size": 11996
+    },
+    {
+     "filename": "lcms2_2.19.1-1.dsc",
+     "path": "pool/main/l/lcms2/lcms2_2.19.1-1.dsc",
+     "sha256": "22be0c2cdbe149282730f7e20f68bf862668052e7ed8bfbdf1eff27144e29bc1",
+     "size": 2054
+    },
+    {
+     "filename": "lcms2_2.19.1.orig.tar.gz",
+     "path": "pool/main/l/lcms2/lcms2_2.19.1.orig.tar.gz",
+     "sha256": "bfc54f7bab59fbc921012014a8032e4cba4abd46db47d46b76416a8c0b2815c8",
+     "size": 5728743
+    }
+   ],
+   "name": "lcms2",
+   "version": "2.19.1-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libjpeg-turbo_3.1.3-4.debian.tar.xz",
+     "path": "pool/main/libj/libjpeg-turbo/libjpeg-turbo_3.1.3-4.debian.tar.xz",
+     "sha256": "369fc469ad91071d1c125b00d01085a54c8fdd20dd5ee2f8a58d30e547f17d9c",
+     "size": 111372
+    },
+    {
+     "filename": "libjpeg-turbo_3.1.3-4.dsc",
+     "path": "pool/main/libj/libjpeg-turbo/libjpeg-turbo_3.1.3-4.dsc",
+     "sha256": "f1c5c6f2e2f379a51c91dc456690c278e80d15081ab619c2c89255100d0cf54d",
+     "size": 2508
+    },
+    {
+     "filename": "libjpeg-turbo_3.1.3.orig.tar.gz",
+     "path": "pool/main/libj/libjpeg-turbo/libjpeg-turbo_3.1.3.orig.tar.gz",
+     "sha256": "3a13a5ba767dc8264bc40b185e41368a80d5d5f945944d1dbaa4b2fb0099f4e5",
+     "size": 2516606
+    }
+   ],
+   "name": "libjpeg-turbo",
+   "version": "1:3.1.3-4"
+  },
+  {
+   "files": [
+    {
+     "filename": "libpng1.6_1.6.59-1.debian.tar.xz",
+     "path": "pool/main/libp/libpng1.6/libpng1.6_1.6.59-1.debian.tar.xz",
+     "sha256": "172e2195395b2b82ad918aec4ff045b8abaa2e69f0872392333915458023b662",
+     "size": 33460
+    },
+    {
+     "filename": "libpng1.6_1.6.59-1.dsc",
+     "path": "pool/main/libp/libpng1.6/libpng1.6_1.6.59-1.dsc",
+     "sha256": "695ab8dc9c70b335ea3fb3c8d7e7f18b05d6a9d73090a05b97785e03198eb201",
+     "size": 2557
+    },
+    {
+     "filename": "libpng1.6_1.6.59.orig.tar.gz",
+     "path": "pool/main/libp/libpng1.6/libpng1.6_1.6.59.orig.tar.gz",
+     "sha256": "2540302a1844ad2b2b501977abecfa850f265f97b78f065a712ab4074a89f5b5",
+     "size": 1600400
+    }
+   ],
+   "name": "libpng1.6",
+   "version": "1.6.59-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxext_1.3.4-1.diff.gz",
+     "path": "pool/main/libx/libxext/libxext_1.3.4-1.diff.gz",
+     "sha256": "b975870d6a7b791ffbe2d57efdf6e20c250c5e76d12e45b04c8655f593bb8337",
+     "size": 12509
+    },
+    {
+     "filename": "libxext_1.3.4-1.dsc",
+     "path": "pool/main/libx/libxext/libxext_1.3.4-1.dsc",
+     "sha256": "25024f57d955739c6b858822bf93ec3c71400b56fc0d666826f440e3661fd7c0",
+     "size": 2118
+    },
+    {
+     "filename": "libxext_1.3.4.orig.tar.gz",
+     "path": "pool/main/libx/libxext/libxext_1.3.4.orig.tar.gz",
+     "sha256": "8ef0789f282826661ff40a8eef22430378516ac580167da35cc948be9041aac1",
+     "size": 494434
+    }
+   ],
+   "name": "libxext",
+   "version": "2:1.3.4-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxi_1.8.4-1.debian.tar.xz",
+     "path": "pool/main/libx/libxi/libxi_1.8.4-1.debian.tar.xz",
+     "sha256": "9720c170c270c313be1c4422cc2ac8a1eb5872dbf943603a7f012a64f2bf1bff",
+     "size": 23348
+    },
+    {
+     "filename": "libxi_1.8.4-1.dsc",
+     "path": "pool/main/libx/libxi/libxi_1.8.4-1.dsc",
+     "sha256": "82025749283a2231866439499d86655c82f8154ae26d8b20ce1c18fe034f596f",
+     "size": 2068
+    },
+    {
+     "filename": "libxi_1.8.4.orig.tar.xz",
+     "path": "pool/main/libx/libxi/libxi_1.8.4.orig.tar.xz",
+     "sha256": "ddd6057b89a91903bc2f884d55c8467440906945e482c36547260dff28661afc",
+     "size": 422212
+    }
+   ],
+   "name": "libxi",
+   "version": "2:1.8.4-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxrender_0.9.13-1.diff.gz",
+     "path": "pool/main/libx/libxrender/libxrender_0.9.13-1.diff.gz",
+     "sha256": "8272e0d966bb7c7c9d8d0a0dd70e9258bded5833ea675b2783d5c698d9b4eb8d",
+     "size": 26505
+    },
+    {
+     "filename": "libxrender_0.9.13-1.dsc",
+     "path": "pool/main/libx/libxrender/libxrender_0.9.13-1.dsc",
+     "sha256": "d1e0fa2d03ac3402e449e73bdee3a75be391634ab3cb0e5a44dd69701b8fdf0a",
+     "size": 2002
+    },
+    {
+     "filename": "libxrender_0.9.13.orig.tar.gz",
+     "path": "pool/main/libx/libxrender/libxrender_0.9.13.orig.tar.gz",
+     "sha256": "bf264b683d1e49ff9a6bc03af13baa430a556d943731a2b1ac2439dae4fea205",
+     "size": 460608
+    }
+   ],
+   "name": "libxrender",
+   "version": "1:0.9.13-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "libxtst_1.2.6-1.diff.gz",
+     "path": "pool/main/libx/libxtst/libxtst_1.2.6-1.diff.gz",
+     "sha256": "e9e503da30bb53c5f533e697a6bbfed2d0e9f2226f503e37e21ffdb5de099f99",
+     "size": 21594
+    },
+    {
+     "filename": "libxtst_1.2.6-1.dsc",
+     "path": "pool/main/libx/libxtst/libxtst_1.2.6-1.dsc",
+     "sha256": "b64d8bf301c32091c8a34ef2d8c6c42b133948d892efa66567d66003ca6da807",
+     "size": 2089
+    },
+    {
+     "filename": "libxtst_1.2.6.orig.tar.gz",
+     "path": "pool/main/libx/libxtst/libxtst_1.2.6.orig.tar.gz",
+     "sha256": "f30f2d4f8370077de9f35220a539bf34c042ca02a55669a4d8f345c661ce7839",
+     "size": 456527
+    }
+   ],
+   "name": "libxtst",
+   "version": "2:1.2.6-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "musl_1.2.6-2.debian.tar.xz",
+     "path": "pool/main/m/musl/musl_1.2.6-2.debian.tar.xz",
+     "sha256": "a01d837ef541178dbe58d30806d3995eaabdd9a02e5d06cf5873ab5b0c9c4159",
+     "size": 29356
+    },
+    {
+     "filename": "musl_1.2.6-2.dsc",
+     "path": "pool/main/m/musl/musl_1.2.6-2.dsc",
+     "sha256": "8e81be81fe1176240668f24de01a8c6f0005fd5c678a915360d6022dcbb2e4f7",
+     "size": 3643
+    },
+    {
+     "filename": "musl_1.2.6.orig.tar.gz",
+     "path": "pool/main/m/musl/musl_1.2.6.orig.tar.gz",
+     "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a",
+     "size": 1082499
+    },
+    {
+     "filename": "musl_1.2.6.orig.tar.gz.asc",
+     "path": "pool/main/m/musl/musl_1.2.6.orig.tar.gz.asc",
+     "sha256": "8a696228404cd4bae6379cf7538fc5d18c133b0ada54a41c1c6cef31d3c22ab6",
+     "size": 490
+    }
+   ],
+   "name": "musl",
+   "version": "1.2.6-2"
+  },
+  {
+   "files": [
+    {
+     "filename": "openjdk-21_21.0.13.1+2-1.debian.tar.xz",
+     "path": "pool/main/o/openjdk-21/openjdk-21_21.0.13.1+2-1.debian.tar.xz",
+     "sha256": "ba50228c509819c45e877cf4fabbcea08b7b6c2d6451435b81f442db3a071a2e",
+     "size": 246308
+    },
+    {
+     "filename": "openjdk-21_21.0.13.1+2-1.dsc",
+     "path": "pool/main/o/openjdk-21/openjdk-21_21.0.13.1+2-1.dsc",
+     "sha256": "c1d619fb9dcb85dae1ba967d93b4a6bf7958e3992713a9b5b2c2cd545a45bdf0",
+     "size": 5120
+    },
+    {
+     "filename": "openjdk-21_21.0.13.1+2.orig-googletest.tar.xz",
+     "path": "pool/main/o/openjdk-21/openjdk-21_21.0.13.1+2.orig-googletest.tar.xz",
+     "sha256": "3fb8083be7e0062b97d78eaff64e886d2b8d353565c68de518deeb4e23468da2",
+     "size": 617052
+    },
+    {
+     "filename": "openjdk-21_21.0.13.1+2.orig.tar.xz",
+     "path": "pool/main/o/openjdk-21/openjdk-21_21.0.13.1+2.orig.tar.xz",
+     "sha256": "a92fb3c8db108ba36471f441ee61c829cfb22c03999dfd26977c88132eeb6349",
+     "size": 68076596
+    }
+   ],
+   "name": "openjdk-21",
+   "version": "21.0.13.1+2-1"
+  },
+  {
+   "files": [
+    {
+     "filename": "pcsc-lite_2.5.4-1.debian.tar.xz",
+     "path": "pool/main/p/pcsc-lite/pcsc-lite_2.5.4-1.debian.tar.xz",
+     "sha256": "ab2da8a4a16fa6c502bf103c309e20e4753b3429d0d19a31a9bcd3453fb33eac",
+     "size": 20164
+    },
+    {
+     "filename": "pcsc-lite_2.5.4-1.dsc",
+     "path": "pool/main/p/pcsc-lite/pcsc-lite_2.5.4-1.dsc",
+     "sha256": "50bbba93e87e69e1275489fbc0f32180f9d3bf0a3db4aade8b1db3d15e2c1679",
+     "size": 2394
+    },
+    {
+     "filename": "pcsc-lite_2.5.4.orig.tar.xz",
+     "path": "pool/main/p/pcsc-lite/pcsc-lite_2.5.4.orig.tar.xz",
+     "sha256": "23b1c644ab4f13269d3a9ff26734f473f622deff6ed60492171a9a25f603f078",
+     "size": 207632
+    },
+    {
+     "filename": "pcsc-lite_2.5.4.orig.tar.xz.asc",
+     "path": "pool/main/p/pcsc-lite/pcsc-lite_2.5.4.orig.tar.xz.asc",
+     "sha256": "3514d024fdc7ac6847329ace20c934917354b7663314e60084c9011b2c6ca797",
+     "size": 833
+    }
+   ],
+   "name": "pcsc-lite",
+   "version": "2.5.4-1"
+  }
+ ],
+ "suite": "forky"
+}

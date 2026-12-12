@@ -1,0 +1,83 @@
+load("@gizlet_os//devops/bazel/debian:defs.bzl", "debian_rootfs")
+load(
+    "//bazel:runtime.bzl",
+    "forky_sysroot",
+    "jre_runtime_sqfs",
+    "krun_vm_test",
+    "runtime1_fixture",
+)
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "SmokeTest.java",
+    "build_cacerts.py",
+    "fonts.conf",
+    "java_env.c",
+    "package_java.sh",
+    "rt1_launcher.c",
+    "smoke_java.sh",
+])
+
+debian_rootfs(
+    name = "bookworm-root",
+    bootstrap_busybox = "@bookworm//:bootstrap/bin/busybox",
+    debs = "@bookworm//:debs",
+)
+
+forky_sysroot(
+    name = "forky-sysroot",
+    debs = "@forky_build//:debs",
+    out = "forky-sysroot.sqfs",
+    root = ":bookworm-root",
+    suite = "forky",
+)
+
+jre_runtime_sqfs(
+    name = "runtime",
+    cacerts_builder = ":build_cacerts.py",
+    debs = "@forky_jre//:standalone_debs",
+    fonts_conf = ":fonts.conf",
+    java_env_src = ":java_env.c",
+    meta_out = "runtime-meta.json",
+    notices = {
+        "//:LICENSE": "runtime-java",
+    },
+    out = "runtime.sqfs",
+    root = ":forky-sysroot",
+    rt1_launcher_src = ":rt1_launcher.c",
+    script = "package_java.sh",
+)
+
+filegroup(
+    name = "runtime-meta",
+    srcs = [":runtime"],
+    output_group = "meta",
+)
+
+runtime1_fixture(
+    name = "runtime1-fixture",
+    debs = "@forky_runtime1//:debs",
+    out = "runtime1-fixture.tar.gz",
+    root = ":forky-sysroot",
+)
+
+krun_vm_test(
+    name = "java_smoke_test",
+    cpus = 4,
+    data = [
+        ":SmokeTest.java",
+        ":runtime",
+        ":runtime1-fixture",
+    ],
+    guest_args = [
+        "$(rootpath :runtime)",
+        "$(rootpath :runtime1-fixture)",
+        "$(rootpath :SmokeTest.java)",
+    ],
+    mem = 4096,
+    root = ":forky-sysroot",
+    size = "small",
+    src = "smoke_java.sh",
+    timeout = "moderate",
+)

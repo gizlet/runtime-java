@@ -1,0 +1,151 @@
+{
+ "architecture": "arm64",
+ "packages": [
+  {
+   "name": "ca-certificates",
+   "path": "pool/main/c/ca-certificates/ca-certificates_20261123_all.deb",
+   "sha256": "775b12b01d88116274d3a9168ba26edb56186b9897c455bdae6bd3b908b680e0",
+   "size": 132872,
+   "standalone": true,
+   "version": "20261123"
+  },
+  {
+   "name": "fonts-dejavu-core",
+   "path": "pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-9_all.deb",
+   "sha256": "b86ec13576ccf766f7066e783cf06ebd7af955d22276ccceac41b7ffefdcf8eb",
+   "size": 840032,
+   "standalone": true,
+   "version": "2.37-9"
+  },
+  {
+   "name": "fonts-dejavu-mono",
+   "path": "pool/main/f/fonts-dejavu/fonts-dejavu-mono_2.37-9_all.deb",
+   "sha256": "156a3e2e83f094f8aa1248433e92833ddcfdf12f0392497fbe127170a2dd19cf",
+   "size": 487948,
+   "standalone": true,
+   "version": "2.37-9"
+  },
+  {
+   "name": "libfontconfig1",
+   "path": "pool/main/f/fontconfig/libfontconfig1_2.17.1-5_arm64.deb",
+   "sha256": "a060fc66af0e596961062323435219b54b7a6c0eb629d0baf0b29512431c920f",
+   "size": 125280,
+   "standalone": true,
+   "version": "2.17.1-5"
+  },
+  {
+   "name": "libfreetype6",
+   "path": "pool/main/f/freetype/libfreetype6_2.15.0+dfsg-1_arm64.deb",
+   "sha256": "3d709de16d409e0164b0d20453ad209f00035cf0435afb74dde23cd69d8cadaf",
+   "size": 488500,
+   "standalone": true,
+   "version": "2.15.0+dfsg-1"
+  },
+  {
+   "name": "libgif7",
+   "path": "pool/main/g/giflib/libgif7_6.1.3-1_arm64.deb",
+   "sha256": "9fd1003fcbf4886b7b7edbad2f3e978923d5e7002ccfde42edf4490fab2b638a",
+   "size": 45252,
+   "standalone": true,
+   "version": "6.1.3-1"
+  },
+  {
+   "name": "libgraphite2-3",
+   "path": "pool/main/g/graphite2/libgraphite2-3_1.3.15-3_arm64.deb",
+   "sha256": "ffff99a843c922e87e1797e9a38e10ea8782b1786952226c8b4f42f77ed6a602",
+   "size": 69764,
+   "standalone": true,
+   "version": "1.3.15-3"
+  },
+  {
+   "name": "libharfbuzz0b",
+   "path": "pool/main/h/harfbuzz/libharfbuzz0b_14.4.0+ds-1_arm64.deb",
+   "sha256": "08b46fcd29ffe1d5f79df4a4dd92b1c1320d4df31b5d535c856742619baf66b8",
+   "size": 492256,
+   "standalone": true,
+   "version": "14.4.0+ds-1"
+  },
+  {
+   "name": "libjpeg62-turbo",
+   "path": "pool/main/libj/libjpeg-turbo/libjpeg62-turbo_3.1.3-4_arm64.deb",
+   "sha256": "e494cbc89f909d3f65c8f7013bcaba92456d2e9f9f09abecebba306a1bad0e16",
+   "size": 217496,
+   "standalone": true,
+   "version": "1:3.1.3-4"
+  },
+  {
+   "name": "liblcms2-2",
+   "path": "pool/main/l/lcms2/liblcms2-2_2.19.1-1_arm64.deb",
+   "sha256": "d2852c815a651decb563a4d68b831aba98f1099d31c15a477ba52bfbee726242",
+   "size": 153288,
+   "standalone": true,
+   "version": "2.19.1-1"
+  },
+  {
+   "name": "libpcsclite1",
+   "path": "pool/main/p/pcsc-lite/libpcsclite1_2.5.4-1_arm64.deb",
+   "sha256": "b61e6fddbcef926133a183c7df78859a97e0b5520827520913685233d5a8730d",
+   "size": 54144,
+   "standalone": true,
+   "version": "2.5.4-1"
+  },
+  {
+   "name": "libpng16-16t64",
+   "path": "pool/main/libp/libpng1.6/libpng16-16t64_1.6.59-1_arm64.deb",
+   "sha256": "ce774653bdd2fc0b284d7c98f61c2ec84605d660e0f6d528979e961a71b5c241",
+   "size": 276464,
+   "standalone": true,
+   "version": "1.6.59-1"
+  },
+  {
+   "name": "libxext6",
+   "path": "pool/main/libx/libxext/libxext6_1.3.4-1+b4_arm64.deb",
+   "sha256": "cf4196f69041c6cee2c3b162e4237108ad7a2f8c11987f5970ae3884c7d30a6c",
+   "size": 49044,
+   "standalone": true,
+   "version": "2:1.3.4-1+b4"
+  },
+  {
+   "name": "libxi6",
+   "path": "pool/main/libx/libxi/libxi6_1.8.4-1_arm64.deb",
+   "sha256": "bd3c574475d2c44e5e2745475708d51c12acefa97aa74f4593dff21fbacecad3",
+   "size": 88768,
+   "standalone": true,
+   "version": "2:1.8.4-1"
+  },
+  {
+   "name": "libxrender1",
+   "path": "pool/main/libx/libxrender/libxrender1_0.9.13-1_arm64.deb",
+   "sha256": "e89d28896e6a224d45482358b7b475e23e9ab4eaa7ba09ce79b333d83ea2671e",
+   "size": 26808,
+   "standalone": true,
+   "version": "1:0.9.13-1"
+  },
+  {
+   "name": "libxtst6",
+   "path": "pool/main/libx/libxtst/libxtst6_1.2.6-1_arm64.deb",
+   "sha256": "1e5280f1b121ed3cb53f984b7fe60fcf6bb29be0231a3dced5739c62a2980718",
+   "size": 25704,
+   "standalone": true,
+   "version": "2:1.2.6-1"
+  },
+  {
+   "name": "openjdk-21-jre",
+   "path": "pool/main/o/openjdk-21/openjdk-21-jre_21.0.13.1+2-1_arm64.deb",
+   "sha256": "49628852d14fc4c066b3af71657c321c3b047adb7d9d5b7f05d9a60a6d570b59",
+   "size": 196552,
+   "standalone": true,
+   "version": "21.0.13.1+2-1"
+  },
+  {
+   "name": "openjdk-21-jre-headless",
+   "path": "pool/main/o/openjdk-21/openjdk-21-jre-headless_21.0.13.1+2-1_arm64.deb",
+   "sha256": "faba72e9e729b565e652c57eea2610328ca74ca2875be1335a8562f723a922b7",
+   "size": 41138036,
+   "standalone": true,
+   "version": "21.0.13.1+2-1"
+  }
+ ],
+ "snapshot": "20261208T000000Z",
+ "suite": "forky"
+}
