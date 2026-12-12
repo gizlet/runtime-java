@@ -1,0 +1,11 @@
+exports_files(["LICENSE", "README.md", "gizlet.toml"], visibility = ["//visibility:public"])
+
+alias(
+    name = "runtime",
+    actual = "//runtime:runtime",
+)
+
+alias(
+    name = "java_smoke_test",
+    actual = "//runtime:java_smoke_test",
+)

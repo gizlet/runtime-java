@@ -1,0 +1,28 @@
+id = "io.gizlet.runtime-java"
+name = "OpenJDK 21 Java Runtime"
+version = "21.0.13.1"
+kind = "runtime"
+description = "Shared OpenJDK 21 LTS ARM64 JRE runtime for Gizlet OS PortMaster ports and Java applications, linking Runtime 1 glibc, ALSA, X11, and Mesa."
+color = "#E76F00"
+license = "GPL-2.0-only WITH Classpath-exception-2.0"
+runtime = 1
+
+[names]
+zh-CN = "OpenJDK 21 Java 运行时"
+
+[descriptions]
+zh-CN = "适用于 Gizlet OS PortMaster 移植游戏与 Java 应用的共享 OpenJDK 21 LTS ARM64 JRE 运行时，复用 Runtime 1 的 glibc、ALSA、X11 与 Mesa。"
+
+[links]
+website = "https://github.com/gizlet/runtime-java"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+rootfs = "runtime.sqfs"
+mount_names = [
+    "zulu17.squashfs",
+    "jre17.squashfs",
+    "zulu17.48.15-ca-jre17.0.10-linux.squashfs",
+    "zulu17.54.21-ca-jre17.0.13-linux.squashfs",
+]
