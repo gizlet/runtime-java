@@ -115,7 +115,7 @@ done
 [ -f "$root/share/fonts/truetype/dejavu/DejaVuSansMono.ttf" ] || { echo "Missing DejaVuSansMono.ttf" >&2; exit 1; }
 
 # Compile Runtime 1 environment constructor library (sets FONTCONFIG_FILE and
-# GIZLET_RUNTIME_1_LIB before main()) and attach it to JRE bin/* launchers.
+# GIZLET_RUNTIME_1_LIB when .real launchers are invoked directly via gizlet-run).
 gcc -shared -fPIC -O2 -Wall -Wextra -Werror \
     -ffile-prefix-map=/in/= \
     -Wl,-soname,libgizlet_java_env.so \
@@ -123,27 +123,38 @@ gcc -shared -fPIC -O2 -Wall -Wextra -Werror \
     -s -o "$root/lib/libgizlet_java_env.so" /in/java_env.c
 chmod 0644 "$root/lib/libgizlet_java_env.so"
 
+# Compile the static musl Runtime 1 launcher used for all bin/* tools,
+# lib/jspawnhelper, and lib/jexec so direct execution and ProcessBuilder child
+# JVMs always route through Runtime 1's ld-linux-aarch64.so.1 instead of host glibc.
+musl-gcc -static -Os -Wall -Wextra -Werror \
+    -ffile-prefix-map=/in/= \
+    -s -o /tmp/rt1_launcher /in/rt1_launcher.c
+readelf -h /tmp/rt1_launcher | grep -q 'Machine:.*AArch64' || { echo "rt1_launcher is not AArch64" >&2; exit 1; }
+if readelf -l /tmp/rt1_launcher | grep -q 'INTERP'; then
+    echo "ERROR: rt1_launcher must be statically linked (unexpected PT_INTERP)" >&2
+    exit 1
+fi
+
 for tool in "$root"/bin/*; do
     [ -f "$tool" ] || continue
     if readelf -h "$tool" >/dev/null 2>&1; then
+        base=$(basename "$tool")
         patchelf --add-needed libgizlet_java_env.so "$tool"
+        mv "$tool" "$root/bin/.$base.real"
+        install -m 0755 /tmp/rt1_launcher "$root/bin/$base"
     fi
 done
 
-# Replace lib/jspawnhelper with a statically linked musl wrapper that execs
-# lib/jspawnhelper.real through Runtime 1's ld-linux-aarch64.so.1, so Java
-# ProcessBuilder subprocesses never bypass Runtime 1 on older host glibc.
-[ -x "$root/lib/jspawnhelper" ] || { echo "Missing lib/jspawnhelper in JRE" >&2; exit 1; }
-mv "$root/lib/jspawnhelper" "$root/lib/jspawnhelper.real"
-musl-gcc -static -Os -Wall -Wextra -Werror \
-    -ffile-prefix-map=/in/= \
-    -s -o "$root/lib/jspawnhelper" /in/jspawnhelper.c
-chmod 0755 "$root/lib/jspawnhelper"
-readelf -h "$root/lib/jspawnhelper" | grep -q 'Machine:.*AArch64' || { echo "jspawnhelper is not AArch64" >&2; exit 1; }
-if readelf -l "$root/lib/jspawnhelper" | grep -q 'INTERP'; then
-    echo "ERROR: lib/jspawnhelper must be statically linked (unexpected PT_INTERP)" >&2
+for helper in jspawnhelper jexec; do
+    if [ -x "$root/lib/$helper" ]; then
+        mv "$root/lib/$helper" "$root/lib/.$helper.real"
+        install -m 0755 /tmp/rt1_launcher "$root/lib/$helper"
+    fi
+done
+[ -x "$root/lib/jspawnhelper" ] && [ -x "$root/lib/.jspawnhelper.real" ] || {
+    echo "Missing wrapped lib/jspawnhelper in JRE" >&2
     exit 1
-fi
+}
 
 # Bundle ONLY the locked non-Runtime-1 shared libraries into lib/ and give
 # every bundled ELF library DT_RUNPATH=$ORIGIN so sibling dependencies

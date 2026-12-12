@@ -26,7 +26,49 @@ import javax.smartcardio.TerminalFactory;
 import javax.sound.sampled.AudioSystem;
 
 public final class SmokeTest {
+    private static String verifyRuntime1Maps(String expectedRt1Lib) throws Exception {
+        String expectedLibc = Path.of(expectedRt1Lib, "libc.so.6").toRealPath().toString();
+        boolean sawRt1Libc = false;
+        for (String line : Files.readAllLines(Path.of("/proc/self/maps"), StandardCharsets.UTF_8)) {
+            if (line.contains("libc.so.6")) {
+                if (!line.endsWith(expectedLibc)) {
+                    throw new IllegalStateException("Process loaded non-Runtime 1 libc: " + line);
+                }
+                sawRt1Libc = true;
+            }
+        }
+        if (!sawRt1Libc) {
+            throw new IllegalStateException("Could not find " + expectedLibc + " in /proc/self/maps");
+        }
+        return expectedLibc;
+    }
+
+    private static String readProcStatusUid() throws Exception {
+        for (String line : Files.readAllLines(Path.of("/proc/self/status"), StandardCharsets.UTF_8)) {
+            if (line.startsWith("Uid:")) {
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length >= 2) {
+                    return parts[1];
+                }
+            }
+        }
+        return "";
+    }
+
     public static void main(String[] args) throws Exception {
+        if (args.length == 1 && "--child".equals(args[0])) {
+            String rt1Lib = System.getenv("GIZLET_RUNTIME_1_LIB");
+            if (rt1Lib == null || rt1Lib.isEmpty()) {
+                throw new IllegalStateException("Child JVM missing GIZLET_RUNTIME_1_LIB");
+            }
+            verifyRuntime1Maps(rt1Lib);
+            String uid = readProcStatusUid();
+            System.out.println(
+                "CHILD_JVM_OK:" + System.getProperty("java.version", "") + ":" + uid + ":" + rt1Lib
+            );
+            return;
+        }
+
         String javaVersion = System.getProperty("java.version", "");
         String osArch = System.getProperty("os.arch", "");
         String javaHome = System.getProperty("java.home", "");
@@ -38,7 +80,8 @@ public final class SmokeTest {
             throw new IllegalStateException("Unexpected os.arch: " + osArch);
         }
 
-        // Verify libgizlet_java_env.so automatically wired FONTCONFIG_FILE and GIZLET_RUNTIME_1_LIB.
+        // Verify launcher/libgizlet_java_env.so wired FONTCONFIG_FILE and GIZLET_RUNTIME_1_LIB,
+        // and confirm /proc/self/maps actually loaded Runtime 1's libc.so.6.
         String fcFile = System.getenv("FONTCONFIG_FILE");
         if (fcFile == null || !fcFile.endsWith("/conf/fonts/fonts.conf") || !Files.isRegularFile(Path.of(fcFile))) {
             throw new IllegalStateException("FONTCONFIG_FILE not auto-configured: " + fcFile);
@@ -49,7 +92,9 @@ public final class SmokeTest {
         if (rt1Lib == null || !Files.isExecutable(Path.of(rt1Lib, "ld-linux-aarch64.so.1"))) {
             throw new IllegalStateException("GIZLET_RUNTIME_1_LIB not auto-configured: " + rt1Lib);
         }
+        String mappedLibc = verifyRuntime1Maps(rt1Lib);
         System.out.println("SMOKE_RT1_LIB_OK=" + rt1Lib);
+        System.out.println("SMOKE_RT1_LIBC_MAP=" + mappedLibc);
 
         // Verify non-root execution (UID 20001) and NoNewPrivs=1 via /proc/self/status.
         String uidLine = "";
@@ -193,5 +238,30 @@ public final class SmokeTest {
             );
         }
         System.out.println("SMOKE_PROCESS_OK=" + procOut);
+
+        // Exercise ProcessBuilder spawning a child JVM directly via $JAVA_HOME/bin/java and verify
+        // the child JVM also executes through Runtime 1 (confirmed via /proc/self/maps).
+        String javaBin = Path.of(javaHome, "bin", "java").toString();
+        String classpath = System.getProperty("java.class.path", ".");
+        Process childJvm = new ProcessBuilder(
+            javaBin,
+            "-Xshare:on",
+            "-cp",
+            classpath,
+            "SmokeTest",
+            "--child"
+        ).redirectErrorStream(true).start();
+        if (!childJvm.waitFor(30, TimeUnit.SECONDS)) {
+            childJvm.destroyForcibly();
+            throw new IllegalStateException("Child JVM timed out");
+        }
+        String childOut = new String(childJvm.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+        String expectedChild = "CHILD_JVM_OK:" + javaVersion + ":20001:" + rt1Lib;
+        if (childJvm.exitValue() != 0 || !expectedChild.equals(childOut)) {
+            throw new IllegalStateException(
+                "Child JVM failed: exit=" + childJvm.exitValue() + " out=" + childOut + " expected=" + expectedChild
+            );
+        }
+        System.out.println("SMOKE_CHILD_JVM_OK=" + childOut);
     }
 }

@@ -14,8 +14,8 @@ exports_files([
     "build_cacerts.py",
     "fonts.conf",
     "java_env.c",
-    "jspawnhelper.c",
     "package_java.sh",
+    "rt1_launcher.c",
     "smoke_java.sh",
 ])
 
@@ -39,13 +39,13 @@ jre_runtime_sqfs(
     debs = "@forky_jre//:standalone_debs",
     fonts_conf = ":fonts.conf",
     java_env_src = ":java_env.c",
-    jspawnhelper_src = ":jspawnhelper.c",
     meta_out = "runtime-meta.json",
     notices = {
         "//:LICENSE": "runtime-java",
     },
     out = "runtime.sqfs",
     root = ":forky-sysroot",
+    rt1_launcher_src = ":rt1_launcher.c",
     script = "package_java.sh",
 )
 

@@ -23,7 +23,7 @@ PACKAGE_LICENSES = {
     "libxi6": "MIT (X11)",
     "libxrender1": "MIT (X11)",
     "libxtst6": "MIT (X11)",
-    "musl-dev": "MIT (statically linked into lib/jspawnhelper)",
+    "musl-dev": "MIT (statically linked into Runtime 1 launchers)",
     "openjdk-21-jre": "GPL-2.0-only WITH Classpath-exception-2.0",
     "openjdk-21-jre-headless": "GPL-2.0-only WITH Classpath-exception-2.0",
 }
@@ -93,7 +93,8 @@ def main() -> None:
         "",
         "`runtime.sqfs` bundles only the OpenJDK 21 JRE, Mozilla CA truststore",
         "(`/lib/security/cacerts`), DejaVu fallback fonts + Fontconfig configuration",
-        "(`/conf/fonts/fonts.conf`), a static musl `lib/jspawnhelper` Runtime 1 launcher,",
+        "(`/conf/fonts/fonts.conf`), static musl Runtime 1 launchers (`bin/*`,",
+        "`lib/jspawnhelper`, `lib/jexec`),",
         "and the non-Runtime-1 shared libraries required by OpenJDK (`libfreetype`,",
         "`libfontconfig`, `libharfbuzz`, `libgraphite2`, `liblcms2`, `libjpeg`,",
         "`libpng16`, `libgif`, `libpcsclite`, `libXext`, `libXi`, `libXrender`,",

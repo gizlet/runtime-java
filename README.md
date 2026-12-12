@@ -17,7 +17,7 @@ Only the non-Runtime-1 shared libraries needed by OpenJDK (`libfreetype`, `libfo
 
 - A deterministic Mozilla root CA truststore at `lib/security/cacerts`.
 - Bundled DejaVu fallback fonts (`share/fonts/truetype/dejavu/`) and Fontconfig config (`conf/fonts/fonts.conf`), auto-configured via `lib/libgizlet_java_env.so` when `FONTCONFIG_FILE` is unset.
-- A statically linked musl `lib/jspawnhelper` wrapper that launches `lib/jspawnhelper.real` through Runtime 1's `ld-linux-aarch64.so.1`, so `ProcessBuilder` subprocesses work cleanly even on hosts with older glibc.
+- Statically linked musl Runtime 1 wrappers for `bin/*` (`java`, `keytool`, `jpackage`, `rmiregistry`), `lib/jspawnhelper`, and `lib/jexec` that route execution through Runtime 1's `ld-linux-aarch64.so.1`, so direct `$JAVA_HOME/bin/java` invocations and `ProcessBuilder` child JVMs never bypass Runtime 1 on hosts with older glibc.
 
 ## Commands
 

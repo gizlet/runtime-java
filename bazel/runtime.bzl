@@ -57,7 +57,7 @@ def _jre_runtime_sqfs_impl(ctx):
         ctx.file.cacerts_builder: "build_cacerts.py",
         ctx.file.fonts_conf: "fonts.conf",
         ctx.file.java_env_src: "java_env.c",
-        ctx.file.jspawnhelper_src: "jspawnhelper.c",
+        ctx.file.rt1_launcher_src: "rt1_launcher.c",
     }
     for deb in ctx.files.debs:
         inputs[deb] = "debs/" + deb.basename
@@ -97,12 +97,12 @@ jre_runtime_sqfs = rule(
         "debs": attr.label(mandatory = True, allow_files = [".deb"]),
         "fonts_conf": attr.label(mandatory = True, allow_single_file = True),
         "java_env_src": attr.label(mandatory = True, allow_single_file = True),
-        "jspawnhelper_src": attr.label(mandatory = True, allow_single_file = True),
         "mem": attr.int(default = 4096),
         "meta_out": attr.output(mandatory = True),
         "notices": attr.label_keyed_string_dict(allow_files = True),
         "out": attr.output(mandatory = True),
         "root": attr.label(mandatory = True, allow_single_file = True),
+        "rt1_launcher_src": attr.label(mandatory = True, allow_single_file = True),
         "script": attr.label(mandatory = True, allow_single_file = True),
     },
 )
