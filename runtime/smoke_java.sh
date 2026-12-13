@@ -39,6 +39,7 @@ unsquashfs -q -no-xattrs -d "$rootfs" "$sqfs"
 tar -xzf "$rt1_tar" -C "$rt1"
 
 forbidden=$(find "$rootfs" \( \( -type f -o -type l \) \( \
+    -name 'libpng16.so*' -o -name 'libfreetype.so*' -o -name 'libjpeg.so*' -o \
     -name 'libc.so*' -o -name 'libc-*.so*' -o -name 'ld-linux-aarch64.so*' -o \
     -name 'libm.so*' -o -name 'libmvec.so*' -o -name 'libpthread.so*' -o \
     -name 'libdl.so*' -o -name 'librt.so*' -o -name 'libresolv.so*' -o \
@@ -99,13 +100,10 @@ for req in \
     lib/server/libjvm.so \
     lib/server/classes.jsa \
     lib/security/cacerts \
-    lib/libfreetype.so.6 \
     lib/libfontconfig.so.1 \
     lib/libharfbuzz.so.0 \
     lib/libgraphite2.so.3 \
     lib/liblcms2.so.2 \
-    lib/libjpeg.so.62 \
-    lib/libpng16.so.16 \
     lib/libgif.so.7 \
     lib/libpcsclite.so.1 \
     lib/libXext.so.6 \
@@ -233,8 +231,8 @@ while IFS= read -r elf; do
     rel=${elf#"$rootfs"/}
     case "$rel" in
         bin/.*.real|lib/.jspawnhelper.real|lib/.jexec.real|lib/libjli.so|lib/libgizlet_java_env.so|lib/server/libjvm.so|lib/server/libjsig.so|\
-        lib/libfreetype.so*|lib/libfontconfig.so*|lib/libharfbuzz.so*|lib/libgraphite2.so*|\
-        lib/liblcms2.so*|lib/libjpeg.so*|lib/libpng16.so*|lib/libgif.so*|\
+        lib/libfontconfig.so*|lib/libharfbuzz.so*|lib/libgraphite2.so*|\
+        lib/liblcms2.so*|lib/libgif.so*|\
         lib/libpcsclite*.so*|lib/libXext.so*|lib/libXi.so*|lib/libXrender.so*|lib/libXtst.so*)
             # Standalone executables, JVM core, and bundled support libraries must relocate
             # with ONLY Runtime 1 in --library-path (relying on $ORIGIN for sibling libs).
@@ -269,8 +267,9 @@ for pair in \
     "lib/server/libjvm.so:libm.so.6" \
     "lib/libjsound.so:libasound.so.2" \
     "lib/libawt_xawt.so:libX11.so.6" \
-    "lib/libfreetype.so.6:libbz2.so.1.0" \
-    "lib/libfreetype.so.6:libbrotlidec.so.1" \
+    "lib/libfontmanager.so:libfreetype.so.6" \
+    "lib/libjavajpeg.so:libjpeg.so.62" \
+    "lib/libsplashscreen.so:libpng16.so.16" \
     "lib/libharfbuzz.so.0:libglib-2.0.so.0" \
     "lib/libfontconfig.so.1:libexpat.so.1"; do
     rel=${pair%%:*}

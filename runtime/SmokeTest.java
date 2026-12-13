@@ -201,7 +201,7 @@ public final class SmokeTest {
         }
         System.out.println("SMOKE_DRAWSTRING_OK=" + litPixels + ":" + families.size());
 
-        // Exercise ImageIO JPEG encode/decode (libjavajpeg + bundled libjpeg.so.62).
+        // Exercise ImageIO JPEG encode/decode (libjavajpeg + Runtime 1 libjpeg.so.62).
         ByteArrayOutputStream jpgBuf = new ByteArrayOutputStream();
         if (!ImageIO.write(img, "jpg", jpgBuf) || jpgBuf.size() < 200) {
             throw new IllegalStateException("JPEG encoding failed");
