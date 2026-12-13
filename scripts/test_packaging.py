@@ -71,6 +71,15 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual(manifest["schema"], 3)
                 self.assertNotIn("entry", manifest)
 
+    def test_corresponding_source_matches_jre_and_static_launcher(self) -> None:
+        directory = PROJECT / "debian/forky-jre"
+        packages = json.loads((directory / "packages.lock.json").read_text())
+        sources = json.loads((directory / "sources.lock.json").read_text())
+        binaries = {item["name"] for item in packages["packages"]}
+        self.assertEqual(set(sources["binary_to_source"]), binaries | {"musl-dev"})
+        versions = {f"{item['name']}={item['version']}" for item in sources["sources"]}
+        self.assertEqual(versions, set(sources["binary_to_source"].values()))
+
     def test_notice_includes_gpl_classpath_exception_and_pinned_debian_versions(self) -> None:
         with TemporaryDirectory() as tmp:
             out = Path(tmp) / "NOTICE.md"

@@ -158,8 +158,7 @@ done
 
 # Bundle ONLY the locked non-Runtime-1 shared libraries into lib/ and give
 # every bundled ELF library DT_RUNPATH=$ORIGIN so sibling dependencies
-# (e.g. libharfbuzz -> libfreetype + libgraphite2, libfreetype -> libpng16,
-# libXtst -> libXext + libXi) resolve cleanly regardless of mount path.
+# (e.g. libharfbuzz -> libgraphite2 and libXtst -> libXext + libXi) resolve cleanly regardless of mount path.
 bundled_list=/tmp/bundled-libs.txt
 : > "$bundled_list"
 for src_dir in "$unpack/usr/lib/aarch64-linux-gnu" "$unpack/lib/aarch64-linux-gnu"; do
@@ -230,6 +229,7 @@ chmod -R u-s,g-s "$root"
 
 # Assert zero duplicate Runtime 1 system libraries exist anywhere in runtime.sqfs.
 forbidden=$(find "$root" \( \( -type f -o -type l \) \( \
+    -name 'libpng16.so*' -o -name 'libfreetype.so*' -o -name 'libjpeg.so*' -o \
     -name 'libc.so*' -o -name 'libc-*.so*' -o -name 'ld-linux-aarch64.so*' -o \
     -name 'libm.so*' -o -name 'libmvec.so*' -o -name 'libpthread.so*' -o \
     -name 'libdl.so*' -o -name 'librt.so*' -o -name 'libresolv.so*' -o \

@@ -1,8 +1,8 @@
 id = "io.gizlet.runtime-java"
 name = "OpenJDK 21 Java Runtime"
-version = "21.0.13.1"
+version = "21.0.13.2"
 kind = "runtime"
-description = "Shared OpenJDK 21 LTS ARM64 JRE runtime for Gizlet OS PortMaster ports and Java applications, linking Runtime 1 glibc, ALSA, X11, and Mesa."
+description = "Requires Gizlet OS 0.11.9 or later. Shared OpenJDK 21 LTS ARM64 JRE runtime for Gizlet OS PortMaster ports and Java applications, linking Runtime 1 glibc, ALSA, X11, and Mesa."
 color = "#E76F00"
 license = "GPL-2.0-only WITH Classpath-exception-2.0"
 runtime = 1
@@ -11,7 +11,7 @@ runtime = 1
 zh-CN = "OpenJDK 21 Java 运行时"
 
 [descriptions]
-zh-CN = "适用于 Gizlet OS PortMaster 移植游戏与 Java 应用的共享 OpenJDK 21 LTS ARM64 JRE 运行时，复用 Runtime 1 的 glibc、ALSA、X11 与 Mesa。"
+zh-CN = "需先升级到质子 OS 0.11.9 或更高版本。适用于 Gizlet OS PortMaster 移植游戏与 Java 应用的共享 OpenJDK 21 LTS ARM64 JRE 运行时，复用 Runtime 1 的 glibc、ALSA、X11 与 Mesa。"
 
 [links]
 website = "https://github.com/gizlet/runtime-java"
