@@ -4,7 +4,7 @@ Shared OpenJDK 21 LTS ARM64 JRE runtime for Gizlet OS (`io.gizlet.runtime-java`)
 
 Built with Bazel + `@gizlet_os` as a Schema 3 `kind = "runtime"` package sharing Gizlet OS `Runtime 1` (`libc6`, `libstdc++6`, `libgcc_s`, `zlib1g`, Mesa, ALSA, core X11, GLib, Expat, bz2, Brotli, OpenSSL).
 
-This revision requires a Runtime 1 image providing `libjpeg.so.62`, `libpng16.so.16` and `libfreetype.so.6` ([Gizlet OS #217](https://github.com/gizlet/os/pull/217)). Update the system runtime before installing this revision on an older card. The ARM64 smoke test loads the shared libraries from the Runtime 1 fixture.
+This revision requires Runtime 1 from Gizlet OS v0.11.9 or later, providing `libjpeg.so.62`, `libpng16.so.16` and `libfreetype.so.6` ([Gizlet OS #217](https://github.com/gizlet/os/pull/217)). Update the system runtime before installing this revision on an older card. The ARM64 smoke test loads the shared libraries from the Runtime 1 fixture.
 
 ## Layout & PortMaster Compatibility
 
